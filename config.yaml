@@ -1,0 +1,57 @@
+# Semantic Similarity Toolkit Configuration
+
+# Paths
+paths:
+  corpus: './data/WikiText_103.txt'
+  example_input: './data/CW1_examples.csv'
+  example_gold: './data/CW1_examples_gold.csv'
+  test_input: './data/CW1_testdata.csv'
+
+# Preprocessing
+preprocessing:
+  tokenizer_method: 'regexp'  # 'nltk' or 'regexp'
+  token_pattern: '(?:[A-Z]\.)+|\w+(?:-\w+)*|\$?\d+(?:\.\d+)?%?'
+  keep_not_stopword: true
+  use_lemmatization: true
+  sentences_per_doc: 50
+  progress_interval: 100000
+  verbose: true
+
+# Phrase Detection
+phrase_detection:
+  enabled: true
+  min_count: 5
+  threshold: 10
+  delimiter: '_'
+
+# TF-IDF Model
+tfidf:
+  min_df: 2
+  max_features: null
+  ngram_range: [1, 2]
+
+# Word2Vec Model
+word2vec:
+  vector_size: 300
+  window: 10
+  min_count: 1
+  sg: 1  # 1 for skip-gram, 0 for CBOW
+  epochs: 15
+  negative: 5
+  workers: null  # null for auto-detect
+
+# Hyperparameter Tuning
+hyperparameter_tuning:
+  enabled: false
+  n_iterations: 20
+  
+  # Parameter search spaces
+  tfidf_search:
+    min_df: [1, 2, 3, 5]
+    ngram_range: [[1, 1], [1, 2], [1, 3]]
+  
+  word2vec_search:
+    vector_size: [100, 200, 300, 400]
+    window: [5, 10, 15, 20]
+    min_count: [1, 2, 3]
+    epochs: [10, 15, 20, 25]
